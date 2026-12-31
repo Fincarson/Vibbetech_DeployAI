@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F0F0F" />
+    <script>
+      try {
+        var theme =
+          localStorage.getItem("formosa-theme") === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <meta
+      name="description"
+      content="Formosa marketing workspace: a weekly briefing for the CMO, built on synthetic demonstration data."
+    />
+    <title>Formosa · Marketing workspace</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="module" crossorigin src="/assets/index-DC99J-5a.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CjEfFQp5.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

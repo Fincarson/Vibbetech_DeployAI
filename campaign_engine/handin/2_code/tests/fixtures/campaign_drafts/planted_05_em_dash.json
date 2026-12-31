@@ -1,0 +1,32 @@
+{
+  "request_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "prompt_version": "campaign_copy_v1",
+  "model": "planted-test",
+  "drafted_on": "2026-11-07",
+  "expected_rule": "dash",
+  "channel": "App Push",
+  "offer_id": "plan_upgrade",
+  "draft": {
+    "variants": [
+      {
+        "title": "An upgrade for you",
+        "benefit": "More data \u2014 and added services on the premium rate plan."
+      },
+      {
+        "title": "An upgrade for you",
+        "benefit": "More data and added services on the premium rate plan."
+      }
+    ],
+    "reason_for_segment": "a planted test case",
+    "benefit_matched_to_reason": "a planted test case",
+    "checklist": {
+      "no_offer_or_price_written": true,
+      "no_number_written": true,
+      "no_footer_or_contact_written": true,
+      "no_banned_claim_or_paraphrase": true,
+      "english_plain_one_idea_per_line": true,
+      "headline_names_audience_or_offer": true,
+      "cta_says_what_happens_next": true
+    }
+  }
+}

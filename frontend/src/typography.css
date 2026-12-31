@@ -1,0 +1,143 @@
+/* Locally bundled Roboto, with a readable scale for analysis and research. */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/roboto-latin.woff2") format("woff2");
+}
+
+:root {
+  --font-ui:
+    "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-title: 34px;
+  --text-body: 14px;
+  --text-caption: 12px;
+  --text-label: 13px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.brand strong {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.page-heading h1 {
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.page-heading p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-top: 11px;
+  max-width: 65ch;
+}
+
+.panel-heading h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.dialog-title,
+.drawer-title,
+.local-import h2,
+.research-atlas .atlas-inspector > h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.research-atlas .reading-lead h2 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.research-atlas .reading-section-heading h3,
+.research-atlas .reading-discussion h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.research-atlas .reading-lead p,
+.research-atlas .research-option p,
+.research-atlas .research-option dd,
+.research-atlas .thinking-list p,
+.research-atlas .reading-discussion p,
+.research-atlas .reading-sources p {
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.research-atlas .reading-thesis {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 65ch;
+}
+
+.metric-value,
+.performance-summary strong,
+.allocation-total strong,
+.local-summary strong {
+  font-family: var(--font-ui);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+/* Square geometry carries through navigation, commands and working surfaces. */
+.button,
+.panel,
+.dialog,
+.drawer,
+.segmented,
+.segmented button,
+.sidebar nav button,
+.mobile-bottom-nav button,
+.search-field,
+.sort-select,
+.command-search,
+.command-results button,
+.icon-button,
+.theme-toggle,
+.command-trigger,
+.signal-card,
+.notice,
+.principle-panel {
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --text-title: 30px;
+  }
+
+  .page-heading h1 {
+    font-size: var(--text-title);
+  }
+
+  .page-heading p {
+    font-size: 14px;
+  }
+
+  .research-atlas .reading-lead h2 {
+    font-size: 25px;
+  }
+
+  .mobile-bottom-nav button {
+    font-size: 11px;
+  }
+}

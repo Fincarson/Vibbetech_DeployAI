@@ -1,0 +1,28 @@
+.campaign-preview {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--border);
+  background: var(--surface-panel);
+  overflow-wrap: anywhere;
+}
+
+.campaign-preview :is(h4, h5, p, dl, dd) { margin: 0; }
+.campaign-preview h4 { margin-top: .5rem; }
+.campaign-preview .campaign-preview-idea { margin-top: .25rem; font-size: 1.2rem; font-weight: 700; }
+.campaign-preview-details { display: grid; gap: .65rem; }
+.campaign-preview dt,
+.campaign-preview-source { color: var(--text-muted); font-size: .85rem; }
+.campaign-preview-copy {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-recessed);
+}
+.campaign-preview-copy label { display: grid; gap: .25rem; justify-items: start; }
+.campaign-preview-copy select { max-width: 100%; }
+.campaign-preview-copy details p { margin-top: .4rem; }
+.campaign-preview-body { white-space: pre-wrap; line-height: 1.55; }

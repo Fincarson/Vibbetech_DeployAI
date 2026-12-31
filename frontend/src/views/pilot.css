@@ -1,0 +1,230 @@
+.pilot-scenario-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.pilot-followup {
+  margin-top: 18px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.pilot-panel {
+  min-width: 0;
+  padding: 19px 21px;
+}
+
+.pilot-panel h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pilot-panel > p,
+.pilot-save p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pilot-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 17px 0 13px;
+}
+
+.pilot-controls label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.pilot-controls select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.pilot-controls select:hover {
+  border-color: var(--line-strong);
+}
+
+.pilot-panel .executive-disclosure {
+  margin-top: 11px;
+}
+
+.pilot-save {
+  padding-top: 7px;
+}
+
+.pilot-result,
+.pilot-cost-list,
+.pilot-timeline {
+  margin: 10px 0 0;
+}
+
+.pilot-result > div,
+.pilot-cost-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pilot-result dt,
+.pilot-cost-list dt,
+.pilot-timeline dd {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pilot-result dd,
+.pilot-cost-list dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pilot-result dd {
+  font-size: 17px;
+}
+
+.pilot-budget {
+  margin-top: 12px;
+}
+
+.pilot-panel .pilot-budget-ok {
+  color: var(--success);
+}
+
+.pilot-panel .pilot-budget-alert {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.pilot-timeline > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pilot-timeline dt {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pilot-timeline dd {
+  margin: 4px 0 0;
+}
+
+.pilot-chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.pilot-chart-readout strong {
+  color: var(--text-primary);
+}
+
+.pilot-credit svg {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  fill: var(--accent);
+}
+
+.pilot-zero-line,
+.pilot-cost-line,
+.pilot-margin-line {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.pilot-zero-line {
+  stroke: var(--line-strong);
+}
+
+.pilot-cost-line {
+  stroke: var(--warning);
+  stroke-dasharray: 4 4;
+}
+
+.pilot-margin-line {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.pilot-months {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: max(0px, calc(5.2% - 15.5px));
+}
+
+.pilot-months button {
+  min-width: 31px;
+  min-height: 33px;
+  padding: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.pilot-months button:hover,
+.pilot-months button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--surface-selected);
+  color: var(--accent);
+}
+
+.pilot-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.pilot-chart-legend i {
+  display: inline-block;
+  width: 14px;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+  border-top: 2px solid var(--accent);
+}
+
+.pilot-chart-legend span:nth-child(2) i {
+  border-top: 1px dashed var(--warning);
+}
+
+@media (max-width: 850px) {
+  .pilot-scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 410px) {
+  .pilot-panel {
+    padding: 15px;
+  }
+}

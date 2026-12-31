@@ -1,0 +1,11 @@
+{
+  "name": "vibbetech-campaign-preview",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/campaign-preview.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "3.11.0"
+  },
+  "type": "module"
+}

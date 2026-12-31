@@ -1,0 +1,55 @@
+.board/
+node_modules/
+dist/
+!/frontend/dist/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+work/
+/AI_Output/
+/Output/
+private-reference/
+/Case_Pack/
+/Data/
+*.tsbuildinfo
+__pycache__/
+/.venv-processor/
+/4_outputs/
+*.db
+*.db.building
+*.py[cod]
+.ipynb_checkpoints/
+
+# Never commit raw case exports, regardless of folder.
+**/subscribers.csv
+**/support_tickets.csv
+**/campaign_contacts.csv
+**/campaigns.csv
+**/campaign_copy.csv
+
+# Private engine inputs and generated state stay outside the source merge.
+/campaign_engine/Data/
+/campaign_engine/handin/3_ai_outputs/
+/campaign_engine/handin/4_outputs/
+/campaign_engine/handin/2_code/.venv/
+/campaign_engine/handin/2_code/rerun_outputs/
+/campaign_engine/handin/2_code/campaign_packs/
+/campaign_engine/handin/2_code/briefs_in/
+*.sqlite3
+/.campaign_state/
+/deployment/.secrets/
+
+/.hosted_build*/
+
+/.vercel/
+
+# Organizer case documents stay out of the public repository.
+**/FACT_SHEET.md
+**/DATA_SHEET.md
+**/Case and deliverables.docx
+**/sample_messages/

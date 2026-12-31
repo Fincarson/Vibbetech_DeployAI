@@ -1,0 +1,1 @@
+Planted test drafts for the copy checker. Test data only; never under 3_ai_outputs. Each file is a draft in the saved-draft shape plus `expected_rule`, `channel` and `offer_id`; the engine stage and tests/test_checker.py assert that the checker blocks each one with that rule.

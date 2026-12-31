@@ -1,0 +1,441 @@
+# Formosa pipeline settings: the one place for client facts and our stated assumptions.
+#
+# Every client fact names the file it comes from (a file in data/raw/) and a quote copied
+# verbatim from that file. tests/test_config_sources.py checks that every quote is really
+# there. Entries with file = "team decision" are assumptions we state in the report.
+# Read with the standard library (tomllib). Change a value here, never in code.
+
+[run]
+seed = 20260701
+tested_python = ["3.12", "3.13", "3.14", "3.15"]   # narrowed only if the wheel check forces it
+
+# ---------------------------------------------------------------- dates and data timing
+[facts.today]
+value = 2026-07-01
+unit = "date"
+file = "DATA_SHEET.md"
+quote = "The data were pulled on 1 July 2026"
+note = "The FAQ also says: treat 1 July 2026 as today."
+
+[facts.data_through]
+value = 2026-06-30
+unit = "date"
+file = "DATA_SHEET.md"
+quote = "is what Formosa had recorded by 30 June 2026"
+
+[facts.tracking_window_days]
+value = 30
+unit = "days"
+file = "DATA_SHEET.md"
+quote = "A campaign contact made less than 30 days before 30 June had not finished its tracking window on that date."
+
+[facts.holdout_start]
+value = 2025-07-01
+unit = "date (month)"
+file = "DATA_SHEET.md"
+quote = "Formosa started holding some customers back in July 2025"
+
+[facts.holdout_share]
+value = 0.20
+unit = "share of chosen customers"
+file = "DATA_SHEET.md"
+quote = "set aside one in five of them at random"
+
+[facts.unlimited_data_code]
+value = 999
+unit = "data_gb code"
+file = "DATA_SHEET.md"
+quote = "In `data_gb`, 999 means unlimited."
+
+[facts.slash_dates_day_first]
+value = true
+unit = "flag"
+file = "DATA_SHEET.md"
+quote = "Dates written with slashes are day/month/year."
+
+[facts.tickets_from]
+value = 2025-10-01
+unit = "date (month)"
+file = "DATA_SHEET.md"
+quote = "Service contacts from October 2025 to 30 June 2026"
+
+[facts.contacts_from]
+value = 2024-07-01
+unit = "date (month)"
+file = "DATA_SHEET.md"
+quote = "Campaign contacts from July 2024 to 30 June 2026"
+
+[facts.churn_window_start]
+value = 2026-01-01
+unit = "date"
+file = "DATA_SHEET.md"
+quote = "1 if the customer left between 1 January and 30 June 2026"
+
+# ---------------------------------------------------------------- scale
+[facts.sample_ratio]
+value = 130
+unit = "customers in the base per customer in the sample"
+file = "FACT_SHEET.md"
+quote = "random sample of about 1 in 130"
+
+[facts.served_jan_jun]
+value = 6500000
+unit = "customers"
+file = "FACT_SHEET.md"
+quote = "About 6.5 million customers were served from 1 January to 30 June 2026"
+note = "Includes customers who left. We size on customers active on 1 July (team decision)."
+
+[facts.campaigns_cover_whole_base]
+value = true
+unit = "flag"
+file = "FACT_SHEET.md"
+quote = "`campaigns.csv` covers the whole base"
+note = "Never multiply campaigns.csv figures by the sample ratio."
+
+# ---------------------------------------------------------------- money
+[facts.pilot_budget_twd]
+value = 2500000
+unit = "NT$"
+file = "FACT_SHEET.md"
+quote = "NT$2.5 million for a 90-day pilot, all in"
+
+[facts.pilot_days]
+value = 90
+unit = "days"
+file = "FACT_SHEET.md"
+quote = "NT$2.5 million for a 90-day pilot, all in"
+
+[facts.margin]
+value = 0.60
+unit = "share of service revenue"
+file = "FACT_SHEET.md"
+quote = "60% of service revenue"
+
+[facts.credit_months]
+value = 6
+unit = "months"
+file = "FACT_SHEET.md"
+quote = "six calendar months of revenue from each customer it wins or keeps"
+
+[facts.save_rate_known]
+value = false
+unit = "flag"
+file = "FACT_SHEET.md"
+quote = "Retention save rate | Unknown."
+
+[facts.client_postpaid_churn_claim]
+value = 0.018
+unit = "share leaving per month (Vivian's statement, to check in the data)"
+file = "FACT_SHEET.md"
+quote = "about 1.8% of postpaid customers leave each month"
+
+# ---------------------------------------------------------------- plans
+[facts.postpaid_plans]
+value = ["postpaid_basic", "postpaid_premium"]
+unit = "plan_type values"
+file = "FACT_SHEET.md"
+quote = "means the plan types `postpaid_basic` and `postpaid_premium`"
+
+[facts.not_in_pilot_plans]
+value = ["family", "business"]
+unit = "plan_type values"
+file = "FACT_SHEET.md"
+quote = "Family and business plans belong to other teams: flag those customers, but do not market to them in the pilot."
+
+[facts.prepaid_no_retention_offer]
+value = true
+unit = "flag"
+file = "FACT_SHEET.md"
+quote = "Prepaid customers have no contract and no approved retention offer."
+
+[facts.renewal_window_months]
+value = 4
+unit = "months before the contract end"
+file = "FACT_SHEET.md"
+quote = "within four months of the contract end"
+
+[facts.contract_months_standard]
+value = 24
+unit = "months"
+file = "FACT_SHEET.md"
+quote = "a new 24-month contract"
+
+[facts.contract_months_premium]
+value = 30
+unit = "months"
+file = "FACT_SHEET.md"
+quote = "a new 30-month premium contract"
+
+[facts.avg_bill_twd]
+value = { prepaid = 279, postpaid_basic = 551, postpaid_premium = 950, family = 1398, business = 2201 }
+unit = "NT$ per month, average of active customers (not prices)"
+file = "FACT_SHEET.md"
+quotes = ["| `prepaid` | NT$279 |", "| `postpaid_basic` | NT$551 |", "| `postpaid_premium` | NT$950 |", "| `family` | NT$1,398 |", "| `business` | NT$2,201 |"]
+
+# ---------------------------------------------------------------- reach
+[facts.consent_share]
+value = { SMS = 0.74, LINE = 0.41, Email = 0.33, "App Push" = 0.27, "Outbound Call" = 0.92 }
+unit = "share of active postpaid customers Formosa may contact"
+file = "FACT_SHEET.md"
+quotes = ["74% agreed to marketing SMS", "41% follow Formosa on LINE with their number linked", "33% have a valid email with marketing consent", "27% have the app with notifications on", "About 92% are not on the do-not-call list"]
+
+[facts.call_cap_per_month]
+value = 2000
+unit = "outbound calls per month for the pilot"
+file = "FACT_SHEET.md"
+quote = "about 2,000 outbound calls a month, including care call-backs"
+note = "Client round 2: call-backs that book offers count toward it. Whether the limit counts dials or connected calls is not stated; the report says which reading we use."
+
+# ---------------------------------------------------------------- approved offers
+# cost_twd is what Formosa pays for each customer who takes the offer.
+[offers.data_boost]
+kind = "retention"
+cost_twd = 300
+file = "FACT_SHEET.md"
+quote = "An extra 10 GB a month for six months | NT$300"
+eligible = "postpaid customers; no use to a customer already on unlimited data"
+eligible_quote = "Postpaid customers; no use to a customer already on unlimited data"
+customer_gets = "An extra 10 GB a month for six months"
+customer_gets_quote = "An extra 10 GB a month for six months"
+objectives = ["retention"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.renewal_discount]
+kind = "retention"
+cost_twd = 1200
+file = "FACT_SHEET.md"
+quote = "NT$100 off the monthly bill for 12 months on a new 24-month contract | NT$1,200"
+eligible = "postpaid customers out of contract or within four months of the contract end"
+eligible_quote = "Postpaid customers out of contract or within four months of the contract end"
+customer_gets = "NT$100 off the monthly bill for 12 months on a new 24-month contract"
+customer_gets_quote = "NT$100 off the monthly bill for 12 months on a new 24-month contract"
+objectives = ["retention"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.device_credit]
+kind = "retention"
+cost_twd = 3000
+file = "FACT_SHEET.md"
+quote = "NT$3,000 toward a new phone on a new 30-month premium contract | NT$3,000"
+eligible = "premium plans only"
+eligible_quote = "Premium plans only"
+customer_gets = "NT$3,000 toward a new phone on a new 30-month premium contract"
+customer_gets_quote = "NT$3,000 toward a new phone on a new 30-month premium contract"
+objectives = ["retention"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.plan_upgrade]
+kind = "upsell"
+cost_twd = 400
+file = "FACT_SHEET.md"
+quote = "with NT$100 off the premium bill for the first four months | NT$400"
+earns = "the difference between the premium and the basic bill, from the first month"
+earns_quote = "The difference between the premium and the basic bill, from the first month"
+customer_gets = "Move from basic to premium postpaid, with NT$100 off the premium bill for the first four months"
+customer_gets_quote = "Move from basic to premium postpaid, with NT$100 off the premium bill for the first four months"
+objectives = ["upsell"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.data_add_on]
+kind = "upsell"
+cost_twd = 298
+file = "FACT_SHEET.md"
+quote = "An extra 20 GB a month for NT$149 a month; the first two months are free | NT$298"
+earns = "NT$149 a month, from the third month"
+earns_quote = "NT$149 a month, from the third month"
+customer_gets = "An extra 20 GB a month for NT$149 a month; the first two months are free"
+customer_gets_quote = "An extra 20 GB a month for NT$149 a month; the first two months are free"
+objectives = ["upsell"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.roaming_pass]
+kind = "upsell"
+cost_twd = 499
+file = "FACT_SHEET.md"
+quote = "A 7-day Asia data pass for NT$499; the first pass is free | NT$499"
+earns = "NT$499 for every later pass"
+earns_quote = "NT$499 for every later pass"
+customer_gets = "A 7-day Asia data pass for NT$499; the first pass is free"
+customer_gets_quote = "A 7-day Asia data pass for NT$499; the first pass is free"
+objectives = ["roaming"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offers.welcome_gift]
+kind = "new customer"
+cost_rule = "cost per taker of a named past campaign that used it: offer_twd / conversions"
+file = "FACT_SHEET.md"
+quote = "take the cost per taker of a past campaign that used it (`offer_twd` ÷ `conversions`)"
+eligible = "new customers reached through paid channels"
+eligible_quote = "New customers reached through paid channels"
+customer_gets = "A gift for opening a new line after a paid ad, such as a phone accessory or extra data in the first month"
+customer_gets_quote = "A gift for opening a new line after a paid ad, such as a phone accessory or extra data in the first month"
+objectives = ["acquire"]
+channels = ["Meta Ads", "Google Search", "LINE Ads"]
+channels_note = "the fact sheet: paid channels; the store gift has its own offer, so Retail Promotion is left to it (team decision)"
+
+[offers.in_store_new_line_gift]
+kind = "new customer"
+cost_rule = "cost per taker of a named past campaign that used it: offer_twd / conversions"
+file = "FACT_SHEET.md"
+quote = "take the cost per taker of a past campaign that used it (`offer_twd` ÷ `conversions`)"
+eligible = "new customers opening a line in a store"
+eligible_quote = "New customers opening a line in a store"
+customer_gets = "A gift handed over in a Formosa store when a new line is opened"
+customer_gets_quote = "A gift handed over in a Formosa store when a new line is opened"
+objectives = ["acquire"]
+channels = ["Retail Promotion"]
+channels_note = "the fact sheet: a gift handed over in a store"
+
+[offers.comeback_offer]
+kind = "win-back"
+cost_rule = "cost per taker of a named past campaign that used it: offer_twd / conversions"
+file = "FACT_SHEET.md"
+quote = "take the cost per taker of a past campaign that used it (`offer_twd` ÷ `conversions`)"
+eligible = "former customers only"
+eligible_quote = "Former customers only"
+customer_gets = "A discount on the first months for returning on a new contract"
+customer_gets_quote = "A discount on the first months for returning on a new contract"
+objectives = ["winback"]
+channels = ["SMS", "LINE", "Email", "App Push", "Outbound Call"]
+channels_note = "owned channels reach current or former customers (data sheet); a team decision for the engine"
+
+[offer_rules]
+file = "FACT_SHEET.md"
+quotes = ["No free months, cash or bill waivers.", "Fixing Formosa's own billing error is not an offer.", "Cost is what Formosa pays for each customer who takes the offer."]
+
+# ---------------------------------------------------------------- copy rules
+[copy]
+file = "brand_guidelines.md"
+footer_full = 'Plan details are governed by the formal contract and the latest published notice. Actual rates, offers, and terms of use are subject to the official website or in-store notice and may change without prior notification. For details, call 0800-XXX-XXX or visit a Formosa Telecom store.'
+footer_short = 'Terms and conditions: formosa-telecom.example/terms'
+footer_short_channels = ["SMS", "LINE"]
+footer_short_quote = "SMS and LINE only"
+banned_claims = ["Guaranteed cheapest in Taiwan", "Never drops a connection", "Guaranteed strongest signal", "The only one in the industry", "Guaranteed to win", "guaranteed rebate", "Fastest network nationwide", "Guaranteed never to raise prices"]
+banned_claims_quotes = ['"Guaranteed cheapest in Taiwan"', '"Never drops a connection"', '"Guaranteed strongest signal"', '"The only one in the industry"', '"Guaranteed to win" / "guaranteed rebate"', '"Fastest network nationwide" (unqualified)', '"Guaranteed never to raise prices"']
+language = "English"
+
+# ---------------------------------------------------------------- our stated assumptions
+[assumptions]
+file = "team decision"
+sizing_base = "customers active on 2026-07-01"
+kept_customer = "an offer taker who stayed; sensitivity: everyone retained"
+save_rate_scenarios = [0.05, 0.10, 0.20]
+nonpayment_share_scenarios = [0.0, 0.20]
+pilot_holdout_share = 0.20
+pilot_holdout_share_fallback = 0.30
+offers_per_customer_at_a_time = 1
+max_marketing_messages_per_30_days = 2
+our_fee_twd = 0
+blank_contract_end_means = "out of contract"
+contract_end_after_leaving_days = 730        # more than 24 months (2 x 365 days) after leaving fits no standard contract
+premium_contract_max_days = 913              # 30 months x 365 / 12, rounded up: the longest approved contract (premium)
+churn_tieout_tolerance_points = 0.3          # mean monthly postpaid churn may differ from the fact sheet by this much
+holdout_share_tolerance = 0.005              # held-back share per campaign within 0.5 points of one in five
+sample_ratio_range = [125, 140]              # sent / treated sample contacts per owned campaign (about 1 in 130)
+call_cost_residual_twd = 1.0                 # a call campaign's messaging cost must fit the per-dial plus per-conversation rule within NT$1
+exposure_balance_tolerance_points = 1.0      # held-back and treated cross-campaign exposure rates within 1 point
+cutoffs = [2026-01-01, 2026-02-01, 2026-03-01, 2026-04-01, 2026-05-01]
+hand_label_sample_size = 60
+cutoff_window_days = 60                      # outcome window after each cutoff (both ends inside), so the 1 May window ends inside the data
+audience_note_window_days = 90               # a note counts for today's audience when dated within this many days before 1 Jul 2026
+label_batch_size = 100                       # distinct notes per labelling request file
+consistency_sample_size = 200                # distinct notes labelled a second time to measure repeatability
+quote_match_min_ratio = 0.9                  # a quote not found letter for letter is accepted when its best window ratio reaches this
+scale_interval = "exact Poisson 95%"         # the range given with every sample count scaled to the base
+immature_paid_from = "2026-05"               # paid campaign months from here on have unfinished tracking windows
+tenure_bands_months = [[1, 6], [7, 12], [13, 24], [25, 60], [61, 999]]   # tenure bands for churn tables (months, both ends inside)
+churn_mix_months = ["2026-02", "2026-05"]    # the two months Vivian compared (February against May): the churn mix-and-rate table
+harm_contact_window = [2026-01-01, 2026-04-30]   # contacts in this window are followed for harm_outcome_days (both ends inside the data)
+harm_outcome_days = 90                       # churn within this many days of a contact, treated against held back (the contact-harm check)
+
+# ---------------------------------------------------------------- Part 4 sizing (team decisions; every row is an assumption we state)
+[sizing]
+file = "team decision"
+care_only_save_rate_scenarios = [0.0, 0.05, 0.10]   # share of would-be leavers a care call alone keeps: low, base, high (the Data boost rates are [assumptions] save_rate_scenarios)
+lead_time_min_days = 14                            # a leave note must come this many days before leaving for a weekly call list plus up to seven days to call to reach the customer in time
+upsell_waves_per_year = { low = 1, base = 1, high = 2 }   # Plan upgrade sends a year to the eligible pool
+paid_incrementality_mid = 0.70                     # the middle incrementality for paid channels (credited lines that the ad caused), between the owned caused share and the campaign tool's 100%
+survival_months_if_saved_low = 3                   # sensitivity: a saved customer who stays only three of the six credited months
+flow_months = ["2026-01", "2026-06"]               # first and last month (both inside) of the monthly flow of newly flagged postpaid customers
+p_cutoffs = { low = 2026-04-01, base = 2026-01-01, high = 2026-01-01 }   # cutoff dates for the chance a flagged postpaid customer leaves without contact
+p_windows_days = { low = 90, base = 90, high = 181 }                     # outcome window after each cutoff (both ends inside)
+horizon_months_sensitivity = 12                    # a longer horizon than finance's six-month credit, shown only as a labelled sensitivity
+
+# ---------------------------------------------------------------- AI note labels (saved outputs only; no model runs in the rerun)
+[ai]
+file = "team decision"
+note_prompt_version = "note_labels_v1"       # the prompt file in 2_code/prompts; saved outputs must carry this version
+hand_label_salt = "hand_label_v1"            # salt for the stable draw of the hand-label sample
+consistency_salt = "consistency_v1"          # salt for the stable draw of the repeat-labelling sample
+
+# ---------------------------------------------------------------- verify
+[verify]
+default_float_rel_tol = 1e-6
+
+# ---------------------------------------------------------------- Part 5 campaign engine (team decisions; each line says why)
+[engine]
+file = "team decision"
+setup_lead_days = 7                          # brief to first send: the past median was 8 days (launched_days_after_brief); Vivian, round 2: "state the lead time you assume"
+contact_window_days = 30                     # the window of assumptions.max_marketing_messages_per_30_days (reuse, not a new rule)
+offers_per_customer = 1                      # assumptions.offers_per_customer_at_a_time (FAQ: one offer at a time)
+note_window_days = 90                        # assumptions.audience_note_window_days: a note counts when dated within this many days before today
+bill_complaint_reasons = ["bill_problem"]    # client answer, round 3: "I would rather not market to a customer in the middle of a bill complaint" (docs quote); such a note in the window removes the customer from marketing audiences; in Goal 1 it means a care call with no offer
+upsell_exclusion_reasons = ["cheaper_plan", "life_event"]   # no upsell to a customer trying to spend less or going through a life event
+winback_exclusion_reasons = ["life_event"]   # no "come back" message after a bereavement, a move abroad or military service
+care_only_reasons = ["bill_problem"]         # unresolved billing comes first: the care call carries no promotion
+priority_A1 = "newest leave-note date first, then the higher bill, then sub_id"             # act before the decision; a bigger kept value next
+priority_A2 = "a labelled more_data note in the window first, then stable_bucket order"      # customers who say they run out of data first; no evidence ranks the rest
+priority_A3 = "most recent leaving date first, then stable_bucket order"                     # win-back works best soon after leaving (a hypothesis the pilot tests)
+reservation_rate = "Wilson 95% upper end of the measured treated rate; 100% where no rate is measured (retention offers)"   # a card hold: reserve the most the offer could cost
+max_questions = 3                            # a brief with missing fields gets at most three questions, the most important first
+idea_max_words = 8                           # the single-minded idea is eight words or fewer
+variants = 3                                 # message variants per campaign (two to three)
+call_cost_reservation = "if every answered call converses"   # the high call cost (NT$12.03) is reserved for care calls to customers who just contacted support
+creative_rule = "median creative_twd on the channel, named campaign"   # the fact sheet asks for a named past campaign; the median campaign on the channel
+holdout_window_days = 30                     # the measurement window a contact needs before its effect is read (facts.tracking_window_days)
+
+[pilot]
+file = "team decision"
+# Part 6 owns these numbers and may change them.
+holdout_share_key = "pilot_holdout_share"    # assumptions.pilot_holdout_share (0.20) sizes Part 4's held-back cost lines (the Google Search hold-and-test row); the engine draws its arms from [pilot.arms] below
+suppression_days = 90                        # client round 2, answer 3: pilot customers stay out of other retention and upsell campaigns for the measurement window
+message_stratum = true                       # false: the B1M message-stratum brief is skipped (05_refusals.csv says "switched off in settings") and every Part 6 table drops its rows
+call_cap_sensitivity = 1500                  # calls a month if Formosa's business-as-usual call-backs need a quarter of the 2,000 (cells, budget and power recomputed)
+boost_take_up_scenarios = [0.25, 0.50, 0.75] # Data boost take-up among the boost arm, shown beside the 100% reservation
+base_churn_cutoffs = [2026-01-01, 2026-04-01] # out-of-time cutoffs for the pilot's own base churn (flagged postpaid customers, note in the 90 days before the cutoff)
+base_churn_windows_days = [30, 60, 90]       # outcome windows after the cutoff; the planning base is the 60-day share at the first cutoff (an assignment in the 60-day send window is followed 30 to 82 days, 56 on average)
+planning_window_days = 60
+power = 0.80                                 # two-sided 5% level, 80% power (the two-proportion formula)
+bootstrap_resamples = 1000                   # customer-cluster bootstrap of the caused share and caused profit (seeded with run.seed)
+harm_simulation_runs = 10000                 # runs of the planned cells under no effect for the weekly harm boundary
+harm_false_alarm_max = 0.05                  # the chance of any false stop across all arms and looks under no effect (Bonferroni across arms)
+harm_first_look_week = 3                     # weekly harm looks start in week 3
+sample_ratio_mismatch_p = 0.001              # a chi-square p below this on the assigned counts halts the readout
+demo_multiplier = 13                         # the simulated readout demo: the planned cells at sample scale x this (about one tenth of full scale)
+demo_effects_points = { call_care_only = -3.0, call_care_boost = -6.0, message_care_only = -1.0, message_care_boost = -2.0, winback_contacted = 0.3 }   # stated synthetic effects of the demo (churn points against held back; win-back: return points)
+demo_seed = 20260928                         # the demo's own seed (the day-90 date), so the demo never shares the run seed
+
+[pilot.arms]
+# Weights per cell. A held-back customer costs nothing, so equal arms buy power for free (Part 6, decided); the win-back arm and every non-pilot campaign keep Formosa's one in five.
+retention_eligible = { held_back = 1, care_only = 1, care_boost = 1 }
+retention_not_eligible = { held_back = 1, care_only = 1 }
+default = { held_back = 1, contacted = 4 }
+
+[llm]
+file = "team decision"
+provider = "Anthropic Messages API"
+endpoint = "https://api.anthropic.com/v1/messages"
+api_version = "2023-06-01"
+model = "claude-sonnet-5-5"                  # the pinned model id; the saved note labels used it
+key_env_var = "ANTHROPIC_API_KEY"            # the key is read from the environment only; never from a file, never logged
+max_tokens = 2000
+temperature = 0
+timeout_seconds = 60
+retries = 1                                  # one repair pass on a bad answer, then stop
+campaign_prompt_version = "campaign_copy_v1" # the prompt file in 2_code/prompts for campaign wording

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "campaign_copy_v1 draft",
+  "description": "The shape of one AI draft of campaign wording. There is no field for an offer, a price, a number, the footer, an audience, a channel, a date or a budget: the engine adds those.",
+  "type": "object",
+  "required": ["variants", "reason_for_segment", "benefit_matched_to_reason", "checklist"],
+  "additionalProperties": false,
+  "properties": {
+    "variants": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject": {"type": "string", "minLength": 1, "maxLength": 80},
+          "title": {"type": "string", "minLength": 1, "maxLength": 60},
+          "headline": {"type": "string", "minLength": 1, "maxLength": 80},
+          "benefit": {"type": "string", "minLength": 1, "maxLength": 160},
+          "cta": {"type": "string", "minLength": 1, "maxLength": 60},
+          "description": {"type": "string", "minLength": 1, "maxLength": 160},
+          "body": {"type": "string", "minLength": 1, "maxLength": 240},
+          "opening": {"type": "string", "minLength": 1, "maxLength": 240},
+          "question": {"type": "string", "minLength": 1, "maxLength": 160},
+          "value_line": {"type": "string", "minLength": 1, "maxLength": 200},
+          "close_no_offer": {"type": "string", "minLength": 1, "maxLength": 240}
+        }
+      }
+    },
+    "reason_for_segment": {"type": "string", "minLength": 1, "maxLength": 300},
+    "benefit_matched_to_reason": {"type": "string", "minLength": 1, "maxLength": 300},
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_offer_or_price_written", "no_number_written", "no_footer_or_contact_written", "no_banned_claim_or_paraphrase", "english_plain_one_idea_per_line", "headline_names_audience_or_offer", "cta_says_what_happens_next"],
+      "properties": {
+        "no_offer_or_price_written": {"const": true},
+        "no_number_written": {"const": true},
+        "no_footer_or_contact_written": {"const": true},
+        "no_banned_claim_or_paraphrase": {"const": true},
+        "english_plain_one_idea_per_line": {"const": true},
+        "headline_names_audience_or_offer": {"const": true},
+        "cta_says_what_happens_next": {"const": true}
+      }
+    }
+  },
+  "x-channel-slots": {
+    "SMS": ["headline", "benefit", "cta"],
+    "LINE": ["headline", "benefit", "cta"],
+    "Email": ["subject", "headline", "benefit", "cta"],
+    "App Push": ["title", "benefit"],
+    "Outbound Call": ["opening", "question", "value_line", "close_no_offer"],
+    "Google Search": ["headline", "description"],
+    "Meta Ads": ["headline", "body", "cta"],
+    "LINE Ads": ["headline", "body", "cta"],
+    "Retail Promotion": ["headline", "body", "cta"]
+  }
+}

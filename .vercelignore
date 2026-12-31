@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.env*
+**/.campaign_state
+**/campaign_packs
+**/rerun_outputs
+**/pilot_readouts
+**/3_ai_outputs
+**/4_outputs
+/Data/
+/work/
+/AI_Output/
+/Output/
+/outputs/
+**/data/raw

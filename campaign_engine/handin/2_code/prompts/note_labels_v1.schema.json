@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "note_labels_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["leave_signal", "reasons", "evidence", "confidence"],
+  "properties": {
+    "leave_signal": {"enum": ["decided", "considering", "none", "unclear"]},
+    "reasons": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {"enum": ["price_value", "competitor", "contract_renewal", "bill_problem", "billing_admin", "network", "device_fault", "device_upgrade", "more_data", "prepaid_to_postpaid", "extra_line", "travel", "cheaper_plan", "life_event", "other"]}
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "quote"],
+        "properties": {
+          "label": {"enum": ["leave_signal", "price_value", "competitor", "contract_renewal", "bill_problem", "billing_admin", "network", "device_fault", "device_upgrade", "more_data", "prepaid_to_postpaid", "extra_line", "travel", "cheaper_plan", "life_event", "other"]},
+          "quote": {"type": "string", "minLength": 1, "maxLength": 300}
+        }
+      }
+    },
+    "confidence": {"enum": ["high", "medium", "low"]}
+  }
+}

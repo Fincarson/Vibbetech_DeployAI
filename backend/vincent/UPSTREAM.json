@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/vincentsamuel-cloud/Deploy-AI",
+  "archiveCommit": "53e6833966a5229fe9d57e0ad8de87df1bb463f4",
+  "archiveSha256": "768c5424a8ab59aaa2793e39ceb0cd593305c4f1cb6a08530cc7d9a27a120729",
+  "sourcePath": "Deploy-AI/src/clean.py",
+  "sourceSha256": "3e0a23edc9e62099cdc36be7a8481c9b42660af7c0c937dabab9373929431eb4",
+  "license": "MIT",
+  "changes": "None. Integration validation is in run_processor.py."
+}

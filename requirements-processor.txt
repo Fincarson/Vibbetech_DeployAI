@@ -1,0 +1,6 @@
+# Isolated optional cleaner environment; existing run.py remains stdlib-only.
+pandas==2.3.3
+numpy==2.3.5
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6

@@ -1,0 +1,34 @@
+{
+  "request_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "prompt_version": "campaign_copy_v1",
+  "model": "planted-test",
+  "drafted_on": "2026-11-07",
+  "expected_rule": "number",
+  "channel": "SMS",
+  "offer_id": "plan_upgrade",
+  "draft": {
+    "variants": [
+      {
+        "headline": "Premium for NT$99",
+        "benefit": "More data on the premium rate plan.",
+        "cta": "Reply YES to upgrade."
+      },
+      {
+        "headline": "Move up to premium",
+        "benefit": "More data for the months ahead.",
+        "cta": "Reply YES to upgrade."
+      }
+    ],
+    "reason_for_segment": "a planted test case",
+    "benefit_matched_to_reason": "a planted test case",
+    "checklist": {
+      "no_offer_or_price_written": true,
+      "no_number_written": true,
+      "no_footer_or_contact_written": true,
+      "no_banned_claim_or_paraphrase": true,
+      "english_plain_one_idea_per_line": true,
+      "headline_names_audience_or_offer": true,
+      "cta_says_what_happens_next": true
+    }
+  }
+}
