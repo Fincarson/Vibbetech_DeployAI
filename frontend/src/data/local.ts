@@ -77,7 +77,7 @@ export function parseLocalAnalysis(text: string): WorkspaceSnapshot {
     const tables = ["subscribers", "support_tickets", "campaigns", "campaign_copy", "campaign_contacts"];
     const count = (n: unknown): n is number => Number.isSafeInteger(n) && (n as number) >= 0;
     if (
-      !p || p.name !== "Vincent Samuel cleaner" ||
+      !p || p.name !== "Team data cleaner" ||
       typeof p.sourceCommit !== "string" || !/^[a-f0-9]{40}$/.test(p.sourceCommit) ||
       p.status !== "cleaning_verified" || p.inputHashesVerified !== true || p.databaseIntegrity !== "ok" ||
       !count(p.auditChecks) || !count(p.checksWithFindings) || p.checksWithFindings > p.auditChecks ||

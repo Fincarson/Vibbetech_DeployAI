@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Vincent's pinned cleaner, then the website's offline aggregate analysis.
+"""Run the team's pinned cleaner, then the website's offline aggregate analysis.
 
 No API calls, model downloads, or raw-data uploads. Only workspace.json is for
 the browser. SQLite, prepared inputs and row-level exports stay in work/.
@@ -75,7 +75,7 @@ def inspect_input(name, path, cleaner):
 
 def build_workspace(data, output, ai_notes=None, new_notes=None):
     # Lazy import keeps the independent stdlib pipeline available without pandas.
-    from backend.vincent import clean as cleaner
+    from backend.cleaner import clean as cleaner
 
     data, output = Path(data).resolve(), Path(output).resolve()
     private_roots = (OUTPUT_DIR.resolve(), WORK_DIR.resolve())
@@ -142,7 +142,7 @@ def _build(data, output, ai_notes, new_notes, cleaner):
         snapshot = json.loads(snapshot_path.read_text())
         audit = cleaned["audit"]
         processor = {
-            "name": "Vincent Samuel cleaner",
+            "name": "Team data cleaner",
             "sourceCommit": SOURCE_COMMIT,
             "status": "cleaning_verified",
             "inputHashesVerified": True,
@@ -154,11 +154,11 @@ def _build(data, output, ai_notes, new_notes, cleaner):
         snapshot["analysis"]["processor"] = processor
         snapshot["analysis"]["inventory"] = inventory
         snapshot["analysis"]["limitations"].append(
-            "Vincent's cleaner verifies storage and input integrity, not recommendation effectiveness. "
+            "The team's cleaner verifies storage and input integrity, not recommendation effectiveness. "
             "Its audit findings require review; analytical estimates use the existing website pipeline."
         )
         snapshot["provenance"]["description"] = (
-            "Private case records processed locally by Vincent Samuel's pinned cleaner and the website analysis pipeline. "
+            "Private case records processed locally by the team's pinned cleaner and the website analysis pipeline. "
             "Cleaning verified; recommendations still require review. No records uploaded."
         )
         if has_saved_notes != ai_notes_path.is_file() or before != {p: fingerprint(p) for p in tracked}:

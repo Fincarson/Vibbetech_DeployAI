@@ -33,7 +33,7 @@ export default function DataWorkspace({
         <summary>Technical connection notes</summary>
         <section className="panel contract-panel">
           <div>
-            <h2>Vincent’s processor</h2>
+            <h2>Team data processor</h2>
             <p>
               Run the verified cleaner locally, then open Output/processor/workspace.json above.
               The cleaner’s database and customer exports stay on your computer. Saved note

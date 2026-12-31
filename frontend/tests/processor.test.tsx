@@ -23,7 +23,7 @@ function fixture(): WorkspaceSnapshot {
       monthlyChurn: [], paidChannels: [], matureComparisons: 1, holdoutRowsWithOtherCampaignContact: 0,
       copyAuditCount: 0, model: { status: "insufficient_training_data" }, limitations: ["Synthetic test only"],
       processor: {
-        name: "Vincent Samuel cleaner", sourceCommit: "5".repeat(40), status: "cleaning_verified",
+        name: "Team data cleaner", sourceCommit: "5".repeat(40), status: "cleaning_verified",
         inputHashesVerified: true, databaseIntegrity: "ok", tables, auditChecks: 20, checksWithFindings: 2,
       },
     },
@@ -54,7 +54,7 @@ async function importAndInspect(text: string) {
   const file = new File([text], "workspace.json", { type: "application/json" });
   Object.defineProperty(file, "text", { value: async () => text });
   fireEvent.change(screen.getByLabelText("Choose local analysis JSON"), { target: { files: [file] } });
-  await screen.findByRole("heading", { name: "Vincent Samuel cleaner · cleaning verified" });
+  await screen.findByRole("heading", { name: "Team data cleaner · cleaning verified" });
   expect(screen.getByText(/Input hashes unchanged/)).toBeTruthy();
   expect(screen.getByText(/Recommendations still require review/)).toBeTruthy();
   expect(screen.getByText("Notes awaiting interpretation")).toBeTruthy();

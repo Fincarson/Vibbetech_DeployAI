@@ -1,24 +1,30 @@
-# Formosa campaign engine
+# Formosa Campaign Engine | DeployAI Case Competition 2026
 
-A Python pipeline and dashboard that help a telecom marketing team decide who to contact, what to offer, and whether a campaign really worked. Built by Team Vibbetech for DeployAI, an AI case competition held at National Tsing Hua University in autumn 2026.
+So basically, this helps a telecom marketing team figure out three things: who to contact, what to offer them, and did the campaign actually work or did it just look like it worked.
 
-Formosa Telecom is a fictional company and all of its case data is synthetic.
+Our team, Vibbetech, built this for [DeployAI](https://deployai-case.com), an AI case competition at National Tsing Hua University in late 2026.
+
+Formosa Telecom isn't a real company, by the way. All the case data is made up too, but it's messy on purpose, just like real data.
+
+<br>
 
 ## What it does
 
-- **Cleans messy exports** (duplicates, mixed date formats, coded values) and logs every step.
-- **Reads support notes** using saved AI labels. A note without a label stays "unknown" and goes to a review queue.
-- **Picks audiences by written rules** for retention, upgrades, win-back and new customers.
-- **Builds campaign packs** from an Excel brief. Code, not the AI model, controls the offer, prices, legal footer, budget and held-back group.
-- **Refuses bad briefs**, such as unapproved offers, banned claims or budgets above the limit.
-- **Measures past campaigns** against their randomly held-back groups instead of trusting credited conversions.
-- **Plans a 90-day pilot** with costs, sample sizes and stop rules.
+- **Cleans the messy data.** Duplicates, mixed date formats, weird codes, you name it. Every fix gets logged, so nothing changes behind your back.
+- **Reads the support notes.** It uses labels the AI already made and we saved. If a note has no label, it stays "unknown" and waits for a person. No guessing.
+- **Picks who to contact.** It uses written rules, so you can always check why someone is on the list.
+- **Turns a short Excel brief into a full campaign.** The AI only helps with the wording. The offer, prices, legal footer and budget all come from code, because we don't trust AI with money.
+- **Says no to bad briefs.** Offer not approved? No. Banned claim? No. Over budget? Also no.
+- **Checks if old campaigns really worked.** Some customers were randomly left out of past campaigns, so we compare against them instead of just believing the credited sales.
+- **Plans a 90-day pilot.** With the costs, the group sizes, and rules for when to stop.
 
-Nothing is ever sent. A person approves every campaign.
+Also, it never sends anything by itself. A person has to approve every campaign.
+
+<br>
 
 ## Try the dashboard
 
-You need Node.js 22.22 or newer. The dashboard opens with made-up demo data.
+This is the easiest way to see it. You only need Node.js 22.22 or newer, and it opens with fake demo data.
 
 ```bash
 cd frontend
@@ -26,26 +32,21 @@ npm ci
 npm run dev
 ```
 
-Then open http://127.0.0.1:5173.
+Then open http://127.0.0.1:5173 and click around.
 
-## Run the full pipeline
+<br>
 
-The organizers' customer files and case documents are not included, so the full pipeline can't run from this repository alone. With an approved copy of the case data, follow the [engine guide](campaign_engine/handin/2_code/README.md). Its results tables come from the original case data.
+## Run the whole thing
 
-`campaign_engine/handin/2_code/Data/brand_guidelines.md` is a short replacement written for this repository, not the organizers' document.
+You can't run the full pipeline with just this repo, sorry. The case files and customer data belong to the organizers, so we left them out.
 
-## Project layout
+If you do have an approved copy, just follow the [engine guide](campaign_engine/handin/2_code/README.md). The results you see in there came from the original case data.
 
-| Path | What is there |
-|---|---|
-| `campaign_engine/handin/2_code/` | The main engine: cleaning, analysis, sizing, campaigns and pilot |
-| `frontend/` | React and TypeScript dashboard |
-| `run.py`, `Formosa_Telecom_Analysis_v7.ipynb` | Dashboard analysis and the analysis notebook |
-| `backend/` | CSV to SQLite importers |
-| `api/`, `demo_ai.py`, `demo_campaign.py` | Online demo with invented customers |
-| `tests/` | Python and password-gate tests |
+One more thing: the [brand guide](campaign_engine/handin/2_code/Data/brand_guidelines.md) in this repo is a short replacement, not the organizers' original.
 
-## Tests
+<br>
+
+## Run the tests
 
 ```bash
 python -m pip install -r requirements-processor.txt
@@ -56,25 +57,31 @@ npm ci --prefix frontend
 npm test --prefix frontend
 ```
 
-## More documentation
+<br>
 
-- [Combined offline app](docs/COMBINED_APP.md)
-- [Analysis pipeline](docs/PIPELINE.md)
-- [Notebook](docs/NOTEBOOK.md)
-- [Offline campaigns](docs/OFFLINE_CAMPAIGNS.md)
-- [Online demo](docs/ONLINE_PREVIEW.md)
-- [Measurement and pilot](docs/MEASUREMENT_PILOT.md)
+## If you want to read more
+
+- [Running the dashboard and engine together](docs/COMBINED_APP.md)
+- [How the analysis works](docs/PIPELINE.md)
+- [The notebook](docs/NOTEBOOK.md)
+- [Making campaigns offline](docs/OFFLINE_CAMPAIGNS.md)
+- [The online demo](docs/ONLINE_PREVIEW.md)
+- [Measuring campaigns and the pilot](docs/MEASUREMENT_PILOT.md)
 - [Support-note sentiment](docs/SENTIMENT.md)
-- [Research atlas](docs/RESEARCH_ATLAS.md)
+- [The research map](docs/RESEARCH_ATLAS.md)
 
-## Known limits
+<br>
 
-- Only campaigns with a randomly held-back group support claims about cause. Paid channel results are attributed, not proven.
-- Retention was never tested in the case data, so its value is a range until a pilot measures it.
-- The case data is a sample, so full-scale figures are estimates.
+## What it can't tell you
+
+- We can only say a campaign *caused* something if some customers were randomly left out of it. Paid ads didn't have that, so those numbers are only what the ad channels got credit for.
+- Nobody at Formosa ever tried targeted retention, so we don't know how many customers it would save. That's why it's a range, and why the pilot exists.
+- The data is only a sample of the customers, so the full-size numbers are estimates.
+
+<br>
 
 ## Credits
 
-Built by the four members of Team Vibbetech: [@NicolasBradley](https://github.com/NicolasBradley), [@BryanGilbert-T](https://github.com/BryanGilbert-T), [@vincentsamuel-cloud](https://github.com/vincentsamuel-cloud) and [@Fincarson](https://github.com/Fincarson).
+Made by the four of us in Team Vibbetech.
 
-The cleaner in `backend/vincent/` is used under its own [MIT license](backend/vincent/LICENSE). AI tools helped with the code, the support-note labels and the campaign wording.
+The cleaner in `backend/cleaner/` has its own [MIT license](backend/cleaner/LICENSE). We used AI tools for the code, the support-note labels and the campaign wording.

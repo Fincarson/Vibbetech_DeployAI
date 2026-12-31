@@ -100,7 +100,7 @@ export default function LocalAnalysis({
             <section className="notice" aria-label="Processor verification">
               <ShieldCheck size={18} />
               <div>
-                <h3>Vincent Samuel cleaner · cleaning verified</h3>
+                <h3>Team data cleaner · cleaning verified</h3>
                 <p>
                   Input hashes unchanged. Database integrity passed. {a.processor.auditChecks} audit checks,
                   {" "}{a.processor.checksWithFindings} with findings to review. Recommendations still require review.

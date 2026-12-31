@@ -13,7 +13,7 @@ from unittest.mock import patch
 import run_processor
 
 try:
-    from backend.vincent import clean
+    from backend.cleaner import clean
 except ImportError:
     clean = None
 

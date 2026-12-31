@@ -9,7 +9,7 @@ This frontend is a viewing layer. The Python pipeline remains the source of anal
 Integration point: `src/data/demo.ts` is imported once by `App.tsx`. The local adapter reads `workspace.json` produced by `run.py`; it does not transmit or persist the file. Do not parse raw case files in chart or table components.
 
 `run_processor.py` adds the optional `analysis.processor` verification record after
-Vincent Samuel's pinned cleaner and the existing analysis both succeed. Its five
+The team's pinned cleaner and the existing analysis both succeed. Its five
 table counts reconcile to source inventory; support-ticket count reconciles to
 `notesTotal`. The importer validates the source commit, integrity status and audit
 counts. These are self-reported local provenance, not signed attestations or

@@ -1,10 +1,10 @@
 name: Processor integration
 on:
   pull_request:
-    paths: ['backend/vincent/**', 'run_processor.py', 'requirements-processor.txt', 'run.py', 'case_paths.py', 'tests/**', 'frontend/**', '.github/workflows/processor.yml']
+    paths: ['backend/cleaner/**', 'run_processor.py', 'requirements-processor.txt', 'run.py', 'case_paths.py', 'tests/**', 'frontend/**', '.github/workflows/processor.yml']
   push:
     branches: [main]
-    paths: ['backend/vincent/**', 'run_processor.py', 'requirements-processor.txt', 'run.py', 'case_paths.py', 'tests/**', 'frontend/**', '.github/workflows/processor.yml']
+    paths: ['backend/cleaner/**', 'run_processor.py', 'requirements-processor.txt', 'run.py', 'case_paths.py', 'tests/**', 'frontend/**', '.github/workflows/processor.yml']
 permissions:
   contents: read
 jobs:
