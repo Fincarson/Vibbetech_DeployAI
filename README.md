@@ -82,6 +82,11 @@ npm test --prefix frontend
 
 ## Credits
 
-Made by the four of us in Team Vibbetech.
+Made by the four of us in Team Vibbetech:
+
+- [@Fincarson](https://github.com/Fincarson)
+- [@NicolasBradley](https://github.com/NicolasBradley)
+- [@BryanGilbert-T](https://github.com/BryanGilbert-T)
+- [@vincentsamuel-cloud](https://github.com/vincentsamuel-cloud)
 
 The cleaner in `backend/cleaner/` has its own [MIT license](backend/cleaner/LICENSE). We used AI tools for the code, the support-note labels and the campaign wording.
